@@ -1,0 +1,60 @@
+Question 1: Linux Environment Verification
+
+Command: whoami
+
+Output:
+ranit
+
+Observation:
+The whoami command displays the username of the currently logged-in user. The output confirms that the current user account is ranit.
+
+---
+
+Command: groups
+
+Output:
+ranit adm cdrom sudo dip plugdev users docker
+
+Observation:
+The groups command displays all groups associated with the current user account. The user belongs to several groups including sudo and docker, which provide administrative and Docker-related permissions.
+
+---
+
+Command: echo $SHELL
+
+Output:
+/bin/bash
+
+Observation:
+The echo $SHELL command displays the default shell being used by the user. The output shows that Bash is the active shell environment.
+
+---
+
+Command: pwd
+
+Output:
+/home/ranit/LinuxLabAssignment/Question1
+
+Observation:
+The pwd command displays the present working directory. The output confirms that the current location is the Question1 directory within the LinuxLabAssignment workspace.
+
+---
+
+Command: ls -la
+
+Output:
+Shows the contents of the Question1 directory.
+
+Observation:
+The ls -la command lists all files and directories, including hidden entries. Since the directory was newly created, only the current and parent directory entries were present.
+
+---
+
+Command: ping -c 4 google.com
+
+Output:
+4 packets transmitted, 4 received, 0% packet loss.
+
+Observation:
+The ping command was used to verify network connectivity. Successful replies from Google's server confirm that the system has working internet access.
+

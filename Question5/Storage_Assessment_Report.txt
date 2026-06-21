@@ -1,0 +1,142 @@
+Question 5: Storage Health Assessment and Documentation
+
+Command: lsblk
+
+Observation:
+The lsblk command was used to display available storage devices and their mount points. The system contains multiple storage devices including swap space and the primary Linux filesystem mounted on /dev/sdd.
+
+---
+
+Available Storage Devices
+
+sda : 388.6 MB Disk
+
+sdb : 186 MB Disk
+
+sdc : 2 GB Swap Device
+
+sdd : 1 TB Primary Storage Device
+
+---
+
+Command: df -h
+
+Observation:
+The df -h command displayed mounted file systems and disk usage statistics in a human-readable format. The primary Linux filesystem has approximately 954 GB available space with only 1% utilization.
+
+---
+
+Mounted File Systems
+
+Root Filesystem:
+/dev/sdd mounted on /
+
+Windows Drives Mounted in WSL:
+
+C: mounted on /mnt/c
+
+D: mounted on /mnt/d
+
+E: mounted on /mnt/e
+
+---
+
+Disk Usage Statistics
+
+Linux Root Filesystem (/dev/sdd)
+
+Total Size: 1007 GB
+
+Used Space: 1.9 GB
+
+Available Space: 954 GB
+
+Usage: 1%
+
+Windows C Drive
+
+Total Size: 236 GB
+
+Used Space: 220 GB
+
+Available Space: 17 GB
+
+Usage: 94%
+
+Windows D Drive
+
+Total Size: 351 GB
+
+Used Space: 250 GB
+
+Available Space: 102 GB
+
+Usage: 72%
+
+Windows E Drive
+
+Total Size: 344 GB
+
+Used Space: 113 GB
+
+Available Space: 232 GB
+
+Usage: 33%
+
+---
+
+Command: df -i
+
+Observation:
+The df -i command displayed inode utilization information. Inodes are used to store metadata about files and directories. Low inode usage indicates that the file system has sufficient capacity for creating additional files.
+
+---
+
+Inode Utilization
+
+Linux Root Filesystem (/dev/sdd)
+
+Total Inodes: 67,108,864
+
+Used Inodes: 49,695
+
+Free Inodes: 67,059,169
+
+Inode Usage: 1%
+
+---
+
+Command: du -sh ~
+
+Output:
+924K /home/ranit
+
+Observation:
+The du command was used to measure storage usage of the user's home directory. The home directory currently consumes very little storage space.
+
+---
+
+Storage Health Observations
+
+1. The Linux root filesystem has abundant free storage capacity.
+2. Inode utilization is extremely low, indicating no inode-related storage concerns.
+3. The user's home directory occupies less than 1 MB of storage.
+4. The C: drive is heavily utilized at 94% capacity and may require cleanup.
+5. The D: and E: drives have adequate remaining storage.
+
+---
+
+Recommendations for Improving Storage Utilization
+
+1. Clean unnecessary files from the Windows C: drive to reduce utilization.
+2. Remove temporary files and unused applications periodically.
+3. Monitor disk growth regularly using df and du commands.
+4. Archive infrequently used data to secondary storage devices.
+5. Continue monitoring inode utilization for large-scale deployments.
+
+---
+
+Conclusion
+
+The storage assessment indicates that the Linux environment is healthy and suitable for application deployment. The primary Linux filesystem has significant available space and very low inode utilization. The only notable concern is the Windows C: drive, which is operating at approximately 94% capacity and should be monitored or cleaned to prevent future storage issues.
+

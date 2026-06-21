@@ -1,0 +1,149 @@
+Question 3: File System and Link Analysis
+
+Command: echo "Linux Lab Experiment" > original.txt
+
+Observation:
+A file named original.txt was created containing sample text. This file serves as the source file for creating both hard and symbolic links.
+
+---
+
+Command: ln original.txt hardlink.txt
+
+Observation:
+A hard link named hardlink.txt was created. Hard links reference the same inode and underlying data as the original file.
+
+---
+
+Command: ln -s original.txt symlink.txt
+
+Observation:
+A symbolic link named symlink.txt was created. Symbolic links store the path of the target file rather than referencing the inode directly.
+
+---
+
+Command: ls -li
+
+Output:
+hardlink.txt -> Inode 43723
+original.txt -> Inode 43723
+symlink.txt -> Inode 43724
+
+Observation:
+The inode numbers show that original.txt and hardlink.txt share the same inode number (43723), indicating they reference the same file data. The symbolic link has a different inode number because it is a separate file containing a path reference.
+
+---
+
+Command: stat original.txt
+Command: stat hardlink.txt
+Command: stat symlink.txt
+
+Observation:
+The stat command was used to collect metadata such as inode number, permissions, ownership, file size, and link count. The original file and hard link share identical metadata and inode values, while the symbolic link has its own inode and metadata.
+
+---
+
+Command: cat original.txt
+cat hardlink.txt
+cat symlink.txt
+
+Observation:
+Before deleting the original file, all three files displayed the same content. This confirms that both the hard link and symbolic link correctly referenced the original file.
+
+---
+
+Command: rm original.txt
+
+Observation:
+The original file was removed to investigate how hard and symbolic links behave when the source file no longer exists.
+
+---
+
+Command: cat hardlink.txt
+
+Output:
+Linux Lab Experiment
+
+Observation:
+The hard link continued to function normally even after the original file was deleted. This is because the hard link references the inode directly and still points to the actual file data.
+
+---
+
+Command: cat symlink.txt
+
+Output:
+cat: symlink.txt: No such file or directory
+
+Observation:
+The symbolic link failed after the original file was deleted. Since a symbolic link stores only the file path, it became a broken link when the target file was removed.
+
+---
+
+Command: stat hardlink.txt
+
+Observation:
+After deleting the original file, the hard link remained accessible. The inode number stayed the same, but the link count decreased from 2 to 1 because only one reference to the inode remained.
+
+---
+
+Inode Analysis:
+
+Original File:
+Inode = 43723
+
+Hard Link:
+Inode = 43723
+
+Symbolic Link:
+Inode = 43724
+
+---
+
+Hard Link vs Symbolic Link
+
+Hard Link:
+
+* Shares the same inode as the original file.
+* Directly references file data.
+* Continues working even if the original filename is deleted.
+* Cannot typically span different file systems.
+
+Symbolic Link:
+
+* Has a separate inode.
+* Stores the path of the target file.
+* Becomes broken when the target file is deleted.
+* Can reference files across different file systems.
+
+---
+
+Effect of Deleting Original File
+
+After deleting original.txt:
+
+* hardlink.txt remained functional and retained access to the file contents.
+* symlink.txt became a broken link because its target path no longer existed.
+
+---
+
+Metadata Summary
+
+Original File:
+Inode: 43723
+Permissions: 0644
+Owner: ranit
+
+Hard Link:
+Inode: 43723
+Permissions: 0644
+Owner: ranit
+
+Symbolic Link:
+Inode: 43724
+Permissions: 0777
+Owner: ranit
+
+---
+
+Conclusion
+
+The experiment demonstrates that hard links and symbolic links behave differently. Hard links share the same inode and remain functional even after the original filename is deleted. Symbolic links are separate files that store path references and become invalid when the target file is removed. This highlights the importance of understanding Linux link behavior when managing files and recovering deleted data.

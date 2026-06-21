@@ -1,0 +1,118 @@
+Question 2: Secure Project Workspace Setup
+
+Command: mkdir ProjectWorkspace
+mkdir ProjectWorkspace/docs
+mkdir ProjectWorkspace/data
+
+Output:
+A workspace directory named ProjectWorkspace was created along with two subdirectories: docs and data.
+
+Observation:
+The mkdir command was used to create the project workspace structure. Separate folders were created for documentation and data to improve organization and management of project resources.
+
+---
+
+Command: tree ProjectWorkspace
+
+Output:
+ProjectWorkspace
+├── data
+└── docs
+
+3 directories, 0 files
+
+Observation:
+The tree command displays the directory hierarchy in a structured format. The output confirms that the workspace contains the required subdirectories for storing documentation and project data.
+
+---
+
+Command: ls -ld ProjectWorkspace
+
+Output (Before Permission Modification):
+drwxr-xr-x 4 ranit ranit 4096 Jun 21 20:28 ProjectWorkspace
+
+Observation:
+The directory initially had permission mode 755 (drwxr-xr-x). This means the owner had full access, while group members and other users could read and access the directory contents.
+
+---
+
+Command: stat ProjectWorkspace
+
+Output (Before Permission Modification):
+Access: (0755/drwxr-xr-x)
+Uid: (1000/ranit)
+Gid: (1000/ranit)
+
+Observation:
+The stat command provides detailed metadata about the directory. The output shows that the owner and group of the directory are both 'ranit' and confirms the initial permission settings.
+
+---
+
+Command: umask
+
+Output:
+0022
+
+Observation:
+The umask value determines the default permissions assigned to newly created files and directories. A value of 0022 removes write permissions from group and other users by default.
+
+---
+
+Command: chmod 700 ProjectWorkspace
+
+Output:
+Permissions successfully modified.
+
+Observation:
+The chmod command was used to change the directory permissions to 700. This grants full access to the owner while completely restricting access for group members and other users.
+
+---
+
+Command: ls -ld ProjectWorkspace
+
+Output (After Permission Modification):
+drwx------ 4 ranit ranit 4096 Jun 21 20:28 ProjectWorkspace
+
+Observation:
+The updated permissions confirm that only the owner can read, write, and access the directory. No permissions are granted to group members or other users.
+
+---
+
+Command: stat ProjectWorkspace
+
+Output (After Permission Modification):
+Access: (0700/drwx------)
+Uid: (1000/ranit)
+Gid: (1000/ranit)
+
+Observation:
+The metadata confirms that the permission change was successfully applied. Ownership remains unchanged while the access mode is now restricted to the owner only.
+
+---
+
+Security Explanation:
+
+The ProjectWorkspace directory was configured with permission mode 700 to provide maximum security. Only the owner of the directory can read, write, or access its contents. Group members and other users are denied all access, protecting project documentation and data from unauthorized viewing or modification.
+
+Summary:
+
+Directory Structure Created:
+ProjectWorkspace
+├── docs
+└── data
+
+Ownership:
+Owner: ranit
+Group: ranit
+
+Umask Used:
+0022
+
+Permissions Before:
+0755 (drwxr-xr-x)
+
+Permissions After:
+0700 (drwx------)
+
+Conclusion:
+The workspace was successfully created and secured. The permission settings ensure that sensitive project information remains accessible only to the authorized owner.
